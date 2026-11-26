@@ -1,0 +1,42 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Typst / default compiled PDF outputs (keep proposal/official/*.pdf & named snapshots tracked)
+literature/review.pdf
+proposal/typst/report.pdf
+proposal/latex/main.pdf
+thesis/main.pdf
+thesis/final.pdf
+thesis/blind.pdf
+tinymist.lock
+
+# Office temporary lock files, slides, and oversized/duplicate official files (kept locally)
+~$*
+*.ppt
+*.pptx
+proposal/official/【专硕】北京理工大学专业学位硕士论文开题报告模板.doc
+proposal/official/附件4 培养环节申请审核流程及操作指南【学生版】.docx

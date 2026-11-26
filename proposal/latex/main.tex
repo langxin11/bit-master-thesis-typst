@@ -1,0 +1,71 @@
+% [已封存] 开题阶段唯一写作源已统一为 proposal/typst/report.typ；本目录仅原地封存备查，不再同步维护。
+% !TeX program = xelatex
+% !BIB program = biber
+
+\documentclass[type=master, twoside=false]{bithesis}
+
+% 参考文献：采用国家标准 GB/T 7714-2015，共享项目根目录 references.bib
+\usepackage[backend=biber, style=gb7714-2015, gbpub=false, gbpunctin=false]{biblatex}
+\addbibresource{../../references.bib}
+
+% 共享插图目录
+\graphicspath{{../../figures/}}
+
+\BITSetup{
+  cover = {
+    date = {2026年11月},
+  },
+  info = {
+    title = {硕士学位论文开题报告题目（待定）},
+    titleEn = {Master's Thesis Proposal Title (TBD)},
+    author = {姓名},
+    authorEn = {Your Name},
+    school = {学院名称},
+    schoolEn = {School Name},
+    major = {专业名称},
+    majorEn = {Major Name},
+    supervisor = {导师姓名},
+    supervisorEn = {Supervisor Name},
+    chairman = {待定},
+    chairmanEn = {TBD},
+    degree = {工学硕士},
+    degreeEn = {Master of Engineering},
+    defenseDate = {2026年11月},
+    defenseDateEn = {November, 2026},
+    keywords = {关键词一, 关键词二, 关键词三},
+    keywordsEn = {Keyword 1, Keyword 2, Keyword 3},
+  },
+  misc = {
+    hideLinks = false,
+  }
+}
+
+\begin{document}
+
+\MakeCover
+% 后续撰写正式硕士大论文时，可取消以下两行注释生成中英文题名页与原创性声明：
+% \MakeTitle
+% \MakeOriginality
+
+\frontmatter
+
+\begin{abstract}
+在此简要概括本课题的研究背景、拟解决的核心问题、主要研究内容与预期目标。开题阶段如学院格式不要求摘要，可直接注释掉本环境。
+\end{abstract}
+
+\MakeTOC
+
+\mainmatter
+
+\input{chapters/intro}
+\input{chapters/literature}
+\input{chapters/methodology}
+\input{chapters/plan}
+
+\backmatter
+
+\begin{bibprint}
+  \printbibliography[heading=none]
+\end{bibprint}
+
+\end{document}

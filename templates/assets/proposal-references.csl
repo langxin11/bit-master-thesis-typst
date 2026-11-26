@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0"
+       name-as-sort-order="all" sort-separator=" " initialize-with=" "
+       initialize-with-hyphen="false" page-range-format="expanded">
+  <info>
+    <title>北京理工大学专业学位硕士开题报告</title>
+    <id>urn:bit:professional-master:proposal-references</id>
+    <category citation-format="numeric"/>
+    <summary>按专硕开题报告填表说明第 5 项排列参考文献字段</summary>
+    <updated>2026-11-26T00:00:00+08:00</updated>
+  </info>
+  <locale xml:lang="zh">
+    <terms>
+      <term name="et-al">等</term>
+    </terms>
+  </locale>
+  <macro name="author">
+    <names variable="author">
+      <name delimiter=", "/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="publication-details">
+    <group delimiter=", ">
+      <group>
+        <text variable="volume"/>
+        <text variable="issue" prefix="(" suffix=")"/>
+      </group>
+      <choose>
+        <if type="paper-conference">
+          <choose>
+            <if variable="event-place">
+              <text variable="event-place"/>
+            </if>
+            <else>
+              <text variable="publisher-place"/>
+            </else>
+          </choose>
+        </if>
+      </choose>
+    </group>
+  </macro>
+  <citation collapse="citation-number" after-collapse-delimiter=",">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout vertical-align="sup" delimiter="," prefix="[" suffix="]">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography entry-spacing="0" et-al-min="4" et-al-use-first="3" second-field-align="flush">
+    <layout>
+      <text variable="citation-number" prefix="[" suffix="]"/>
+      <group delimiter=". " suffix=".">
+        <text macro="author"/>
+        <text variable="title"/>
+        <text variable="container-title"/>
+        <text macro="publication-details"/>
+        <text variable="publisher"/>
+        <text variable="page"/>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </group>
+    </layout>
+  </bibliography>
+</style>
