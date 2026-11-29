@@ -142,35 +142,34 @@
 #let frame(title, minimum, body, first: false) = {
   block(
     above: 16.2pt,
-    below: if first { 24.8pt } else { 10.5pt },
-    inset: (top: 7.8pt),
+    below: 10.5pt,
+    inset: (top: if first { 0pt } else { 7.8pt }),
     sticky: true,
   )[
     #let (number, name) = title.split(" ")
     #let heading = [#number#h(9pt)#name]
     #text(size: zihao.xiaoer, weight: "bold", stroke: 0.4pt, heading)
   ]
-  // 零宽内容为创作区提供 Word 的最小行高。文字所在的自动行可随正文增长及跨页。
-  let top-inset = if first { 11.8pt } else { 7pt }
-  pad(left: -5.4pt, table(
-    columns: (1fr,),
-    inset: (x: 5.4pt, top: top-inset, bottom: 5pt),
-    stroke: form-rule,
-    table.cell(
+  // 用可跨页 block 绘制外框：跨页时每页框底紧贴最后一行正文闭合，避免 table 单元格强行拉满整页底部留白；
+  // 仅当内容总高小于 Word 模板最小框高时补足最小高度。
+  layout(size => {
+    let inner = measure(width: size.width - 20pt, body)
+    let filler = calc.max(0pt, minimum - 20pt - inner.height)
+    block(
+      width: 100%,
+      above: 0pt,
+      inset: (x: 10pt, top: 10pt, bottom: 10pt),
+      stroke: form-rule,
       breakable: true,
-      grid(
-        columns: (1fr, 0pt),
-        grid.cell(breakable: true, body),
-        grid.cell(breakable: true, block(
-          height: minimum - top-inset - 5pt,
-          [],
-        )),
-      ),
-    ),
-  ))
+    )[
+      #body
+      #if filler > 0pt { v(filler, weak: false) }
+    ]
+  })
 }
 
-#let prompted(prompt, body, blue: false) = {
+#let prompted(prompt, body, blue: false, show-prompts: false) = {
+  if not show-prompts { return body }
   block(above: 0pt, below: if blue { 16pt } else { 12pt })[
     #set par(leading: if blue { 10pt } else { 9pt })
     #if blue {
@@ -184,7 +183,10 @@
 }
 
 #let foundation-entry(prompt, body, space-after: 0pt) = [
-  #prompt
+  #block(above: 20pt, below: 10pt, sticky: true)[
+    #set par(first-line-indent: 0pt)
+    #text(font: fonts.heiti, size: zihao.xiaosi, weight: "bold", prompt)
+  ]
 
   #if body == none {
     if space-after > 0pt { block(height: space-after, spacing: 0pt, []) }
@@ -207,6 +209,7 @@
   expected-results: [],
   innovations: [],
   foundation: (:),
+  show-prompts: false,
   bib: none,
 ) = {
   set document(
@@ -230,7 +233,12 @@
 
   {
     show: apply-academic-style.with(bibliography-style: bit-csl-bytes)
-    show: apply-fixed-line-style
+    show: apply-fixed-line-style.with(baseline: 22pt, paragraph-after: 6pt)
+    show figure: set block(above: 14pt, below: 14pt)
+    show figure.where(kind: table): it => {
+      show figure.caption: set block(sticky: true)
+      it
+    }
     set par(first-line-indent: 0pt)
 
     frame(
@@ -239,6 +247,7 @@
       prompted(
         [简述该选题的实践背景与研究意义、国内外研究概况和发展趋势。],
         rationale,
+        show-prompts: show-prompts,
       ),
       first: true,
     )
@@ -246,43 +255,48 @@
     frame("二 研究内容", 331.6pt, prompted(
       [论证提出课题研究的总体思路，拟开展的主要研究内容及内涵，说明各部分研究内容之间的相关关系。],
       research-content,
+      show-prompts: show-prompts,
     ))
 
     frame("三 研究方案", 321pt, prompted(
       [拟采用的研究方法、技术路线、实验方案及可行性分析。],
       approach,
+      show-prompts: show-prompts,
     ))
 
     frame("四 研究工作进度安排", 239.45pt, prompted(
       [理论研究：应包括文献调研，理论推导，数值计算，理论分析，撰写论文等；实验研究和工程技术研究：应包括文献调研，理论分析，实验设计，仪器设备的研制和调试，实验操作，实验数据的分析处理，撰写论文等。],
       schedule,
+      show-prompts: show-prompts,
     ))
 
     frame("五 预期研究成果", 179.1pt, prompted(
       [详细说明预期研究取得的成果，包括但不限于新理论、新方法、新技术以及新装置、新方案等,以及预期发表的论文、申请的专利、参加的学术会议等。],
       expected-results,
+      show-prompts: show-prompts,
     ))
 
     frame("六 本课题创新之处", 169.6pt, prompted(
       [论证说明研究内容、拟采用的研究方法、技术路线或预期成果中有哪些创新之处。],
       innovations,
       blue: true,
+      show-prompts: show-prompts,
     ))
 
     frame("七 研究基础", 693.05pt)[
       #foundation-entry(
-        [1.与本项目有关的研究工作积累和已取得的研究工作成绩。],
+        [1\. 与本项目有关的研究工作积累和已取得的研究工作成绩。],
         foundation.at("prior-work", default: none),
         space-after: 210pt,
       )
 
       #foundation-entry(
-        [2.已具备的实验条件，尚缺少的实验条件和解决的途径（包括利用国家重点实验室和部门开放实验室的计划与落实情况）。],
+        [2\. 已具备的实验条件，尚缺少的实验条件和解决的途径（包括利用国家重点实验室和部门开放实验室的计划与落实情况）。],
         foundation.at("conditions", default: none),
         space-after: 190pt,
       )
 
-      #foundation-entry([3. 研究经费预算计划和落实情况。], foundation.at(
+      #foundation-entry([3\. 研究经费预算计划和落实情况。], foundation.at(
         "funding",
         default: none,
       ))

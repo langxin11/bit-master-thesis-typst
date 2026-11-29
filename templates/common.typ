@@ -108,15 +108,13 @@
   body
 }
 
-// 学术三线表辅助组件（首行设为 table.header 即可）
+// 学术三线表辅助组件（首行设为 table.header 即可；支持跨页自动重复表头与顶/底三线）
 #let three-line-table(columns: auto, align: center + horizon, ..cells) = {
   table(
     columns: columns,
     align: align,
-    stroke: none,
-    table.hline(y: 0, stroke: 1.2pt),
-    table.hline(y: 1, stroke: 0.6pt),
+    stroke: (x, y) => if y == 0 { (top: 1.2pt, bottom: 0.6pt) },
     ..cells,
-    table.hline(stroke: 1.2pt),
+    table.footer(repeat: true, table.hline(stroke: 1.2pt)),
   )
 }
