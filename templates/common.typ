@@ -45,6 +45,15 @@
   body
 }
 
+// 按 GB/T 7714 规范区分中英文参考文献多作者省略词：英文显示 ", et al."，中文保持 ", 等."
+#let apply-bilingual-bibliography(body) = {
+  show bibliography: it => {
+    show regex("[\p{Latin}],\s*等\."): m => m.text.replace(regex(",\s*等\."), ", et al.")
+    it
+  }
+  body
+}
+
 // 通用正文、标题、图表与参考文献基础规则
 #let apply-academic-style(
   body,
@@ -94,6 +103,7 @@
 
   // 统一参考文献标题与北理工 CSL 格式
   set bibliography(title: "参考文献", style: bibliography-style)
+  show: apply-bilingual-bibliography
 
   body
 }

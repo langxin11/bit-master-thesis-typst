@@ -1,7 +1,8 @@
 // 北京理工大学研究生学位论文：研函〔2026〕024 号 / BIThesis v3.8.12。
 // 仅使用 Typst 原生能力与 templates/ 内置资源。
 #import "common.typ": (
-  apply-fixed-line-style, bit-csl-bytes, chinese-number, faux-bold, fonts,
+  apply-bilingual-bibliography, apply-fixed-line-style, bit-csl-bytes,
+  chinese-number, faux-bold, fonts,
 )
 #import "thesis-statements.typ": checked-box, thesis-statements
 
@@ -97,6 +98,7 @@
   set text(size: 10.5pt)
   set par(first-line-indent: 0pt, leading: 3pt, spacing: 0pt)
   set bibliography(title: none, style: bit-csl-bytes)
+  show: apply-bilingual-bibliography
   unnumbered("参考文献", bib)
 }
 #let appendices(body) = {

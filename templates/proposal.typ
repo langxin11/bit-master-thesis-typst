@@ -1,8 +1,8 @@
 // 北京理工大学专业学位硕士学位论文开题报告模板
 
 #import "common.typ": (
-  apply-academic-style, apply-fixed-line-style, bit-wordmark-bytes, fonts,
-  proposal-csl-bytes, zihao,
+  apply-academic-style, apply-fixed-line-style, bit-csl-bytes,
+  bit-wordmark-bytes, fonts, zihao,
 )
 
 // Word 的 w:pgMar，以 1/20 pt 为单位。装订线为 0。
@@ -229,7 +229,7 @@
   pagebreak()
 
   {
-    show: apply-academic-style.with(bibliography-style: proposal-csl-bytes)
+    show: apply-academic-style.with(bibliography-style: bit-csl-bytes)
     show: apply-fixed-line-style
     set par(first-line-indent: 0pt)
 
