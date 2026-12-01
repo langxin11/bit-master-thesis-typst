@@ -10,6 +10,31 @@
 #let form-rule = 0.5pt + black
 #let guidance-blue = rgb("#0070c0")
 
+// 开题正文框内的标题与段落组件。
+#let subhead(content) = block(above: 20pt, below: 10pt, sticky: true)[
+  #set par(first-line-indent: 0pt)
+  #text(font: fonts.heiti, size: zihao.xiaosi, weight: "bold", content)
+]
+
+#let subsub(content) = block(above: 16pt, below: 10pt, sticky: true)[
+  #set par(first-line-indent: 0pt)
+  #text(font: fonts.heiti, size: zihao.xiaosi, content)
+]
+
+#let body-par(content) = {
+  set par(first-line-indent: (amount: 2em, all: true), justify: true)
+  content
+}
+
+// 保留 CSL 原生的编号与悬挂对齐；局部调整为框内五号宋体条目。
+#let proposal-bibliography(bib) = {
+  subhead[参考文献]
+  set text(font: fonts.songti, size: zihao.wuhao)
+  set par(first-line-indent: 0pt, leading: 4.5pt, spacing: 3pt, justify: true)
+  set bibliography(title: none, style: bit-csl-bytes)
+  bib
+}
+
 #let cover(
   title,
   student-id,
@@ -139,7 +164,7 @@
 // 填写提示沿用 Word 原文。正文实际用 Times New Roman。
 #let format-note = [(中文宋体/英文Timies New Roman,小四、行间距22磅、段后0.5行)]
 
-#let frame(title, minimum, body, first: false) = {
+#let frame(title, minimum, body, first: false, tail: none) = {
   block(
     above: 16.2pt,
     below: 10.5pt,
@@ -151,10 +176,13 @@
     #text(size: zihao.xiaoer, weight: "bold", stroke: 0.4pt, heading)
   ]
   // 用可跨页 block 绘制外框：跨页时每页框底紧贴最后一行正文闭合，避免 table 单元格强行拉满整页底部留白；
-  // 仅当内容总高小于 Word 模板最小框高时补足最小高度。
+  // 无尾部时按 Word 模板最小框高补白；有尾部时使用内容自然高度。
+  // tail 可含参考文献，绝不能放入 measure，否则会被重复注册为多个 bibliography。
   layout(size => {
-    let inner = measure(width: size.width - 20pt, body)
-    let filler = calc.max(0pt, minimum - 20pt - inner.height)
+    let filler = if tail == none {
+      let inner = measure(width: size.width - 20pt, body)
+      calc.max(0pt, minimum - 20pt - inner.height)
+    } else { 0pt }
     block(
       width: 100%,
       above: 0pt,
@@ -163,6 +191,7 @@
       breakable: true,
     )[
       #body
+      #tail
       #if filler > 0pt { v(filler, weak: false) }
     ]
   })
@@ -183,10 +212,7 @@
 }
 
 #let foundation-entry(prompt, body, space-after: 0pt) = [
-  #block(above: 20pt, below: 10pt, sticky: true)[
-    #set par(first-line-indent: 0pt)
-    #text(font: fonts.heiti, size: zihao.xiaosi, weight: "bold", prompt)
-  ]
+  #subhead(prompt)
 
   #if body == none {
     if space-after > 0pt { block(height: space-after, spacing: 0pt, []) }
@@ -250,6 +276,7 @@
         show-prompts: show-prompts,
       ),
       first: true,
+      tail: if bib != none { proposal-bibliography(bib) },
     )
 
     frame("二 研究内容", 331.6pt, prompted(
@@ -301,10 +328,5 @@
         default: none,
       ))
     ]
-
-    if bib != none {
-      pagebreak(weak: true)
-      bib
-    }
   }
 }

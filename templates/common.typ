@@ -118,3 +118,15 @@
     table.footer(repeat: true, table.hline(stroke: 1.2pt)),
   )
 }
+
+// 正文中的紧凑三线表，统一字号、行距与无缩进样式。
+#let neat-table(..args) = {
+  set text(size: zihao.wuhao)
+  set par(
+    justify: false,
+    first-line-indent: 0pt,
+    leading: 0.65em,
+    spacing: 0.5em,
+  )
+  three-line-table(..args)
+}

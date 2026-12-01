@@ -8,55 +8,47 @@
 // 电子版通常保持 twoside=false；twoside=true 为主要部分补齐奇数页起始。
 // blind=true 自动隐藏身份信息和致谢正文；提交前用 draft=false 隐藏待补提示。
 #import "/templates/lib.typ": *
+#import "/meta.typ"
 
 #let blind-mode = sys.inputs.at("blind", default: "false") == "true"
 #let draft-mode = sys.inputs.at("draft", default: "true") == "true"
 
 #show: thesis.with(
-  title: "形状记忆聚氨酯的合成及其在纺织中的应用",
-  title-en: "Synthesis and Application on textile of the Shape Memory Polyurethane",
-  classification: "TQ028.1",
-  udc: "540",
-  university-code: "10007",
-  author: "张三",
-  author-en: "Zhang San", // 姓前名后。
-  student-id: "31xxxxxxxx",
+  title: meta.title,
+  title-en: meta.title-en,
+  classification: meta.classification,
+  udc: meta.udc,
+  university-code: meta.university-code,
+  author: meta.author,
+  author-en: meta.author-en,
+  student-id: meta.student-id,
   // 可选项以 none 省略；空字符串保留空下划线。长值可写 "第一行\n第二行"
   // 或 [第一行 #linebreak() 第二行]，中英文分别填写，不自动翻译。
-  school: "材料学院", // 按本人培养单位修改，例如 "空天科学与技术学院"
-  school-en: "Materials Science and Engineering",
-  supervisor: "李四教授",
-  supervisor-en: "Prof. Li Si",
-  industrial-mentor: "李五教授",
-  industrial-mentor-en: "Prof. Li Wu",
-  chairman: "王五教授",
-  chairman-en: "Prof. Wang Wu",
-  degree-type: "professional",
-  degree: "材料与化工硕士",
-  degree-en: "Master of Materials\nand Chemical Engineering",
-  major: "材料工程",
-  major-en: "Materials Science and Engineering",
-  // --- 学术型硕士：用以下整组替换上面的专业型学位与领域 ---
-  // degree-type: "academic",
-  // degree: "工学硕士",          // 申请学位
-  // degree-en: "Master of Engineering",
-  // major: "材料科学与工程",     // 一级学科，请按实际培养学科填写
-  // major-en: "Materials Science and Engineering",
-  submission-date: "2026年6月",
-  submission-date-en: "June, 2026",
+  school: meta.school,
+  school-en: meta.school-en,
+  supervisor: meta.supervisor,
+  supervisor-en: meta.supervisor-en,
+  institute: meta.institute,
+  institute-en: meta.institute-en,
+  industrial-mentor: meta.industrial-mentor,
+  industrial-mentor-en: meta.industrial-mentor-en,
+  chairman: meta.chairman,
+  chairman-en: meta.chairman-en,
+  degree-type: meta.degree-type,
+  degree: meta.degree,
+  degree-en: meta.degree-en,
+  major: meta.major,
+  major-en: meta.major-en,
+  // 学术型在 /meta.typ 中设置 degree-type: "academic"，并填写对应学位与一级学科。
+  submission-date: meta.submission-date,
+  submission-date-en: meta.submission-date-en,
   // 封面日期可填提交日期、答辩日期或终版提交日期，以下采用提交日期。
-  cover-date: "2026年6月",
+  cover-date: meta.cover-date,
   abstract: include "abstract.typ",
   abstract-en: include "abstract-en.typ",
   // 硕士选 3～6 个单词或专业术语，且中英文须逐项对应，不与专业名称一致或相近。
-  keywords: ("形状记忆", "聚氨酯", "织物", "合成", "应用"),
-  keywords-en: (
-    "shape memory properties",
-    "polyurethane",
-    "textile",
-    "synthesis",
-    "application",
-  ),
+  keywords: ("关键词一", "关键词二", "关键词三"),
+  keywords-en: ("Keyword One", "Keyword Two", "Keyword Three"),
   acknowledgements: include "acknowledgements.typ",
   engineering-special-plan: false, // 学生类型：工程硕博士专项
   cross-research: false, // 学生类型：交叉研究方向，一般不勾选
@@ -79,8 +71,6 @@
   symbols: (
     ([BIT], [北京理工大学的英文缩写]),
     ([Typst], [新一代现代学术排版系统]),
-    ([SMP], [形状记忆聚合物（Shape Memory Polymer）]),
-    ([SMPU], [形状记忆聚氨酯（Shape Memory Polyurethane）]),
     ($e^(pi i) + 1 = 0$, [集自然界五大常数于一体的欧拉恒等式]),
   ),
 )

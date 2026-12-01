@@ -27,8 +27,7 @@ Thumbs.db
 
 # Typst / default compiled PDF outputs (keep proposal/official/*.pdf & named snapshots tracked)
 literature/review.pdf
-proposal/typst/report.pdf
-proposal/latex/main.pdf
+proposal/report.pdf
 thesis/main.pdf
 thesis/final.pdf
 thesis/blind.pdf

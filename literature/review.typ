@@ -3,17 +3,21 @@
 // 填表说明第 5 项列明参考文献著录规则。提交前以真实引文替换 references.bib 中的示例。
 // 在项目根目录编译：typst compile --root . literature/review.typ
 
-#import "/templates/lib.typ": literature-review
+#import "/templates/lib.typ": literature-review, neat-table
+#import "/meta.typ"
 
 #show: literature-review.with(
-  title: "研究方向文献综述（题目待定）",
-  author: "姓名",
-  student-id: "3120XXXXXX",
-  school: "空天科学与技术学院",
-  supervisor: "导师姓名",
-  abstract: [概述选题涉及的国内外研究脉络、代表性方法、现存瓶颈与课题切入点。],
+  title: meta.title, // 可在此覆写为独立的综述题目。
+  author: meta.author,
+  student-id: meta.student-id,
+  school: meta.school,
+  supervisor: meta.supervisor,
+  discipline: meta.discipline, // 默认为 none，封面留空。
+  research-direction: meta.research-direction, // 默认为 none，封面留空。
+  // date: [YYYY年MM月DD日], // 填写实际提交日期。
   keywords: ("关键词一", "关键词二", "关键词三"),
   bib: bibliography("/references.bib"),
+  show-advisor-review: true,
   advisor-opinion: none, // 由导师填写评阅意见。none 留出手写空间。
   advisor-signature: [], // 留空供导师签字。
   // advisor-date: [YYYY年MM月DD日], // 留空供导师填写实际签字日期。
