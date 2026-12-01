@@ -265,6 +265,8 @@
       show figure.caption: set block(sticky: true)
       it
     }
+    set math.equation(numbering: "(1)")
+    show math.equation.where(block: true): set block(above: 10pt, below: 10pt)
     set par(first-line-indent: 0pt)
 
     frame(

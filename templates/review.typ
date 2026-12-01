@@ -249,6 +249,7 @@
   }
   show table: set text(size: zihao.wuhao)
   show table: set par(leading: 3pt, spacing: 0pt, first-line-indent: 0pt)
+  set math.equation(numbering: "(1)")
   show math.equation.where(block: true): set block(above: 10pt, below: 10pt)
 
   set bibliography(title: "参考文献", style: bit-csl-bytes)
