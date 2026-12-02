@@ -34,13 +34,13 @@ docs/                     # 过程调研、设计蓝图与导师意见
 
 ## 元数据与正文
 
-先编辑 [meta.typ](meta.typ)：题目、中英文姓名、学号、导师、培养单位等由三个入口通过 `#import "/meta.typ"` 读取。开题的类别与领域、综述的学科与研究方向，以及大论文的学位、分类号、日期等扩展字段也集中于此。综述的 `discipline`、`research-direction` 默认是 `none`，封面留空。
+先编辑 [meta.typ](meta.typ)：题目、中英文姓名、学号、导师、培养单位等由三个入口通过 `#import "/meta.typ"` 读取。开题与综述共用的专业学位类别与领域，以及大论文的学位、分类号、日期等扩展字段也集中于此。
 
 在 [proposal/report.typ](proposal/report.typ)、[literature/review.typ](literature/review.typ) 和 [thesis/main.typ](thesis/main.typ) 填写各文档正文。文档独有或可选覆写的字段留在各入口，例如综述题目、关键词和签署日期，大论文中英文摘要、关键词及符号表。可选元数据使用 `none` 省略；大论文部分封面字段可用空字符串保留空下划线。
 
 排版组件统一从 [templates/lib.typ](templates/lib.typ) 导入：`neat-table` 提供五号字紧凑三线表；`subhead`、`subsub`、`body-par` 用于开题框内标题与首行缩进正文。开题的 `bib` 紧跟 `rationale`，与正文共用“选题依据”的可跨页边框；带参考文献的框使用自然高度，其他框按模板最小高度补白。参考文献保留北理工 CSL 格式与英文 `et al.` / 中文 `等.` 规则。
 
-综述保留官方封面与说明页，不设置独立摘要栏，关键词写入 PDF 元数据；默认显示指导教师评阅意见与签署区。开题和综述的具体填写、评审与提交要求请对照 [proposal/official/](proposal/official/) 中的原件及适用通知。
+综述保留官方封面与说明页版式，并修正了原件封面“学科/研究方向”与说明页“学术型硕士”笔误，统一为“类别/领域”与“专业学位硕士”；不设置独立摘要栏，关键词写入 PDF 元数据，默认显示指导教师评阅意见与签署区。开题和综述的具体填写、评审与提交要求请对照 [proposal/official/](proposal/official/) 中的原件及适用通知。
 
 ## 编译与预览
 

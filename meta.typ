@@ -10,11 +10,9 @@
 #let school = "培养单位"
 #let school-en = "School Name"
 
-// 开题类别、领域与综述封面字段；none 表示留空，填写后综述同步显示。
+// 开题与综述封面共用专业学位类别、领域字段，填写一次即可同步显示。
 #let category = "专业学位类别"
 #let field = "专业领域"
-#let discipline = none
-#let research-direction = none
 
 // 大论文扩展字段。可选项用 none 省略，用空字符串保留空下划线。
 // 长值可写 "第一行\n第二行" 或 [第一行 #linebreak() 第二行]。

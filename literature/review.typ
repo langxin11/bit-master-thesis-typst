@@ -12,8 +12,8 @@
   student-id: meta.student-id,
   school: meta.school,
   supervisor: meta.supervisor,
-  discipline: meta.discipline, // 默认为 none，封面留空。
-  research-direction: meta.research-direction, // 默认为 none，封面留空。
+  category: meta.category,
+  field: meta.field,
   // date: [YYYY年MM月DD日], // 填写实际提交日期。
   keywords: ("关键词一", "关键词二", "关键词三"),
   bib: bibliography("/references.bib"),

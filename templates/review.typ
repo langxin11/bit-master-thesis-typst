@@ -63,8 +63,8 @@
     student-id,
     author,
     supervisor,
-    discipline,
-    research-direction,
+    category,
+    field,
     school,
   ) = details
   let rows = (
@@ -76,8 +76,8 @@
     ),
     (pair("姓", "名"), author),
     (pair("导", "师"), supervisor),
-    (pair("学", "科"), discipline),
-    (label[研究方向], research-direction),
+    (pair("类", "别"), category),
+    (pair("领", "域"), field),
     (label[培养单位], school),
   )
 
@@ -159,11 +159,11 @@
 
   // 单级 1.–6. 编号。Word 净缩进 601 twip，正文从 960 twip 制表位开始。
   let instructions = (
-    [文献综述报告应符合学术型硕士研究生所在学科培养方案的要求。],
+    [文献综述报告应符合专业学位硕士研究生所在专业领域培养方案的要求。],
     [文献综述报告的内容不再在开题报告中重复，需单独在必修环节中上传。],
     [文献综述报告必须对相关领域已取得之成果进行归纳总结，结合学位论文选题对相关领域未来的发展和研究提出自己的观点，字数不少于3000字（中文）/词（英文），所列参考文献不少于30篇。],
     [打印用纸：A4；装订后，经指导教师签署评阅意见后交由指导教师留存备查，同时把签署意见后完整的文献综述报告电子版上传研究生管理系统备查。],
-    [页眉为“北京理工大学学术型硕士研究生文献综述报告”； 加黑宋体，小三号，居中。页码居右排版；],
+    [页眉为“北京理工大学专业学位硕士文献综述报告”； 加黑宋体，小三号，居中。页码居右排版；],
     [页面设计：页眉2.5cm，页脚1.5cm，左边距3cm，右边距2.4cm，正文用宋体，小四号，行间距26磅。],
   )
 
@@ -305,8 +305,10 @@
   author: "",
   student-id: none,
   supervisor: none,
-  discipline: none,
-  research-direction: none,
+  category: none,
+  field: none,
+  discipline: none, // 向后兼容旧参数名；未传 category 时回退使用。
+  research-direction: none, // 向后兼容旧参数名；未传 field 时回退使用。
   school: none,
   date: [年#h(32pt)月#h(32pt)日#h(8pt)],
   abstract: none, // 官方模板未设独立摘要栏，保留此参数仅作向后兼容。
@@ -323,10 +325,13 @@
 ) = {
   set document(title: title, author: author, keywords: keywords)
 
+  let resolved-category = if category != none { category } else { discipline }
+  let resolved-field = if field != none { field } else { research-direction }
+
   if show-cover {
     front-page(review-cover(
       title,
-      (student-id, author, supervisor, discipline, research-direction, school),
+      (student-id, author, supervisor, resolved-category, resolved-field, school),
       date,
       show-format-hints,
     ))
