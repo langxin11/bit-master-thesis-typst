@@ -3,6 +3,10 @@
   apply-bilingual-bibliography, apply-fixed-line-style, bit-csl-bytes,
   bit-wordmark-bytes, fonts, zihao,
 )
+#import "review-notes.typ": (
+  resolve-review-check, resolve-review-mode, review-finalize-check,
+  review-foreground, review-sidebar-width,
+)
 
 // Word 的页面尺寸与页边距，单位为 1/20 pt。两节均为单栏，左侧装订线为零。
 #let paper-size = (width: 595.35pt, height: 842pt)
@@ -34,9 +38,27 @@
   stroke: 0.2pt,
   body,
 )
-#let front-page(body) = page(
-  ..paper-size,
-  margin: front-margins,
+#let front-page(body, show-review: false) = page(
+  ..if show-review {
+    (
+      width: paper-size.width + review-sidebar-width,
+      height: paper-size.height,
+      margin: (
+        ..front-margins,
+        right: front-margins.right + review-sidebar-width,
+      ),
+      foreground: review-foreground(
+        base-width: paper-size.width,
+        sidebar-width: review-sidebar-width,
+        body-left-edge: front-margins.left,
+        body-right-edge: paper-size.width - front-margins.right,
+        top-margin: front-margins.top,
+        bottom-margin: front-margins.bottom,
+      ),
+    )
+  } else {
+    (..paper-size, margin: front-margins)
+  },
   binding: left,
   header: none,
   footer: none,
@@ -316,6 +338,7 @@
   show-cover: true,
   show-instructions: true,
   show-format-hints: false,
+  review-mode: false,
   bib: none,
   show-advisor-review: false,
   advisor-opinion: none,
@@ -323,25 +346,55 @@
   advisor-date: [#h(20pt)年#h(14pt)月#h(14pt)日],
   body,
 ) = {
+  let show-review = resolve-review-mode(default: review-mode)
+  let check-bg = if resolve-review-check() { review-finalize-check() } else {
+    none
+  }
+
   set document(title: title, author: author, keywords: keywords)
 
   let resolved-category = if category != none { category } else { discipline }
   let resolved-field = if field != none { field } else { research-direction }
 
   if show-cover {
-    front-page(review-cover(
-      title,
-      (student-id, author, supervisor, resolved-category, resolved-field, school),
-      date,
-      show-format-hints,
-    ))
+    front-page(
+      review-cover(
+        title,
+        (student-id, author, supervisor, resolved-category, resolved-field, school),
+        date,
+        show-format-hints,
+      ),
+      show-review: show-review,
+    )
   }
-  if show-instructions { front-page(review-instructions()) }
+  if show-instructions {
+    front-page(review-instructions(), show-review: show-review)
+  }
 
   // 正文页码沿用物理页序，按说明页右排。Word 缓存的正文页码为 3。
+  // 审阅模式下沿用原纸宽（595.35pt × 842pt）向右外扩批注栏并同步增大右边距，保持版心恒定。
   set page(
-    ..paper-size,
-    margin: body-margins,
+    ..if show-review {
+      (
+        width: paper-size.width + review-sidebar-width,
+        height: paper-size.height,
+        margin: (
+          ..body-margins,
+          right: body-margins.right + review-sidebar-width,
+        ),
+        foreground: review-foreground(
+          base-width: paper-size.width,
+          sidebar-width: review-sidebar-width,
+          body-left-edge: body-margins.left,
+          body-right-edge: paper-size.width - body-margins.right,
+          top-margin: body-margins.top,
+          bottom-margin: body-margins.bottom,
+        ),
+      )
+    } else {
+      (..paper-size, margin: body-margins)
+    },
+    background: check-bg,
     binding: left,
     header-ascent: header-gap,
     header: review-header(),

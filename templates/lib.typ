@@ -6,6 +6,7 @@
   three-line-table, zihao,
 )
 #import "proposal.typ": body-par, proposal, subhead, subsub
+#import "review-notes.typ": ask, defer, done, fix, keep, lock
 #import "review.typ": literature-review
 #import "thesis.typ": (
   acknowledgements, algorithm-box, appendices, author-resume, blind-author,

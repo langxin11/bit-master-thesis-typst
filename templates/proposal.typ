@@ -4,6 +4,10 @@
   apply-academic-style, apply-fixed-line-style, bit-csl-bytes,
   bit-wordmark-bytes, fonts, zihao,
 )
+#import "review-notes.typ": (
+  resolve-review-check, resolve-review-mode, review-finalize-check,
+  review-foreground, review-sidebar-width, suppress-review-notes,
+)
 
 // Word 的 w:pgMar，以 1/20 pt 为单位。装订线为 0。
 #let margins = (top: 56.7pt, bottom: 35.45pt, left: 63.8pt, right: 56.7pt)
@@ -177,10 +181,11 @@
   ]
   // 用可跨页 block 绘制外框：跨页时每页框底紧贴最后一行正文闭合，避免 table 单元格强行拉满整页底部留白；
   // 无尾部时按 Word 模板最小框高补白；有尾部时使用内容自然高度。
-  // tail 可含参考文献，绝不能放入 measure，否则会被重复注册为多个 bibliography。
+  // tail 可含参考文献，绝不能放入 measure，否则会被重复注册为多个 bibliography；
+  // 同时通过 suppress-review-notes 隔离 measure 路径的批注收集/计数与样式副作用。
   layout(size => {
     let filler = if tail == none {
-      let inner = measure(width: size.width - 20pt, body)
+      let inner = measure(width: size.width - 20pt, suppress-review-notes(body))
       calc.max(0pt, minimum - 20pt - inner.height)
     } else { 0pt }
     block(
@@ -236,17 +241,41 @@
   innovations: [],
   foundation: (:),
   show-prompts: false,
+  review-mode: false,
   bib: none,
 ) = {
+  let show-review = resolve-review-mode(default: review-mode)
+  let check-bg = if resolve-review-check() { review-finalize-check() } else {
+    none
+  }
+
   set document(
     title: if title == none { "专业学位硕士学位论文开题报告" } else { title },
     author: if author == none { () } else { author },
   )
 
   // Word 的默认页脚为空，偶数页的 PAGE 域随未启用的奇偶页设置而隐藏。
+  // 审阅模式下沿用 A4 原纸宽（210mm × 297mm）向右外扩批注栏并同步增大右边距，保持版心恒定。
   set page(
-    paper: "a4",
-    margin: margins,
+    ..if show-review {
+      (
+        width: 210mm + review-sidebar-width,
+        height: 297mm,
+        margin: (..margins, right: margins.right + review-sidebar-width),
+        foreground: review-foreground(
+          base-width: 210mm,
+          sidebar-width: review-sidebar-width,
+          body-left-edge: margins.left + 10pt,
+          body-right-edge: 210mm - margins.right - 10pt,
+          rail-edge: 210mm - margins.right,
+          top-margin: margins.top,
+          bottom-margin: margins.bottom,
+        ),
+      )
+    } else {
+      (paper: "a4", margin: margins)
+    },
+    background: check-bg,
     header: none,
     footer: none,
     numbering: none,
