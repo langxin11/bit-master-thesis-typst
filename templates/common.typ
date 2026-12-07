@@ -29,6 +29,14 @@
 // SimSun 在 Windows 上没有独立粗体字形；描边用于少量强调文字。
 #let faux-bold(body) = text(weight: "bold", stroke: 0.025em, body)
 
+// 多行内容的基线可能落在末行。用无括号的单元格把整组公式对齐到数学轴，
+// 由外层行间公式统一编号。传入行内内容，例如 MiTeX 的 mi(source)。
+#let centered-equation(body) = math.equation(
+  block: true,
+  number-align: end + horizon,
+  math.mat(delim: none, math.display(body)),
+)
+
 // 原生中文数字，供成果分组、作者位次等复用。
 #let chinese-number(n) = numbering("一", n)
 
